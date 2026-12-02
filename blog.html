@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://vivekanupindi.github.io/blog.html">
   <link rel="canonical" href="https://vivekanupindi.github.io/blog.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261124-memory-single-paragraph">
+  <link rel="stylesheet" href="styles.css?v=20261202-community-shelf">
   <title>Off the Clock | Vivek Anupindi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -324,8 +324,86 @@
           <span class="culture-margin-spark" aria-hidden="true">✳</span>
         </div>
         <div class="culture-margin-action">
-          <a class="text-link" href="mailto:vivek.anupindi@umbc.edu?subject=Book%20or%20film%20recommendation">Send me a recommendation <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#recommendation-form">Send me a recommendation <span aria-hidden="true">↘</span></a>
         </div>
+      </div>
+
+      <section class="recommendation-hub" id="recommendations" aria-labelledby="recommendations-title">
+        <div class="recommendation-hub-heading">
+          <div>
+            <p class="eyebrow">THE COMMUNITY SHELF</p>
+            <h3 id="recommendations-title">Pass a good story along.</h3>
+          </div>
+          <p class="section-note">Have a book or film worth sharing? Leave a recommendation. Approved picks will find a place on this page.</p>
+        </div>
+
+        <div class="recommendation-hub-grid">
+          <form class="recommendation-form" id="recommendation-form" novalidate>
+            <div class="recommendation-form-heading">
+              <span class="recommendation-form-index">01 / SEND A PICK</span>
+              <h4>What should I read or watch?</h4>
+            </div>
+
+            <div class="recommendation-form-fields">
+              <div class="recommendation-field">
+                <label for="recommendation-type">Type</label>
+                <select id="recommendation-type" name="recommendation_type" required>
+                  <option value="book">Book</option>
+                  <option value="movie">Movie</option>
+                </select>
+              </div>
+
+              <div class="recommendation-field">
+                <label for="recommendation-title">Title</label>
+                <input id="recommendation-title" name="title" type="text" maxlength="120" placeholder="Title of the book or movie" autocomplete="off" required>
+              </div>
+
+              <div class="recommendation-field">
+                <label for="recommendation-creator">Author / director <span>(optional)</span></label>
+                <input id="recommendation-creator" name="creator" type="text" maxlength="120" placeholder="Who created it?" autocomplete="off">
+              </div>
+
+              <div class="recommendation-field">
+                <label for="recommendation-name">Your name or username</label>
+                <input id="recommendation-name" name="submitted_by" type="text" maxlength="60" placeholder="How should I credit you?" autocomplete="nickname" required>
+              </div>
+
+              <div class="recommendation-field recommendation-field-wide">
+                <label for="recommendation-note">Why do you recommend it? <span>(optional)</span></label>
+                <textarea id="recommendation-note" name="note" rows="3" maxlength="500" placeholder="A line or two about why it stayed with you..."></textarea>
+                <span class="recommendation-character-count" id="recommendation-note-count">0 / 500</span>
+              </div>
+
+              <div class="recommendation-honeypot" aria-hidden="true">
+                <label for="recommendation-website">Leave this field empty</label>
+                <input id="recommendation-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="recommendation-form-footer">
+              <p>Submissions are reviewed before they appear on the community shelf.</p>
+              <button class="button button-primary recommendation-submit" id="recommendation-submit" type="submit">
+                Send recommendation <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <p class="recommendation-form-status" id="recommendation-form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          </form>
+
+          <section class="recommendation-wall" aria-labelledby="recommendation-wall-title">
+            <div class="recommendation-wall-heading">
+              <div>
+                <span class="recommendation-form-index">02 / THE COMMUNITY SHELF</span>
+                <h4 id="recommendation-wall-title">Good stories, shared.</h4>
+              </div>
+              <span class="recommendation-wall-count" id="recommendation-count">—</span>
+            </div>
+            <div class="recommendation-list" id="recommendation-list" aria-live="polite" aria-busy="true">
+              <p class="recommendation-list-state">Loading recommendations…</p>
+            </div>
+            <p class="recommendation-wall-footnote">Only recommendations approved for display appear here.</p>
+          </section>
+        </div>
+      </section>
       </div>
     </section>
 
@@ -449,6 +527,6 @@
     </footer>
   </aside>
 
-  <script src="main.js?v=20261117-console-shortcuts" defer></script>
+  <script src="main.js?v=20261202-community-shelf" defer></script>
 </body>
 </html>
