@@ -50,14 +50,13 @@ A separate personal page for books, films, reading lists, watchlists, and notes.
 - Bookshelf and reading-list sections
 - Film and rewatch-list sections
 - Personal notes and recommendations
-- Community book and movie recommendation form and approved-picks wall
+- A book and movie recommendation form that opens a prefilled email
+- An owner-curated community shelf for selected recommendations
 - Shared theme and accessibility controls
 
-The community recommendation wall uses Supabase as an optional external database integration. Visitors can submit a title, author or director, their name or username, and an optional note. New submissions stay private until approved by the site owner.
+Visitors can send a recommendation by choosing Book or Movie and entering its title, author or director, their name or username, and an optional note. Selecting **Open email draft** opens their configured email application addressed to `vivekanupindi@gmail.com` with the subject `Recommendation_FunBLOG` and the details prefilled. The visitor reviews the draft and presses **Send** to deliver it.
 
-See [`RECOMMENDATIONS_SETUP.md`](RECOMMENDATIONS_SETUP.md) for database setup, public configuration, moderation, and testing. The browser-safe Project URL and Publishable key belong in `recommendations-config.js`. **Never place a Supabase secret or service-role key in the public repository.**
-
-The form remains in setup mode until the Supabase SQL is run and the two public configuration values are supplied.
+The community shelf is curated separately. Email drafts are not sent automatically by the website and are not added to the shelf automatically; selected recommendations can be added by editing `blog.html`.
 
 The page is maintained separately from the main portfolio. Edit `blog.html` to update its content.
 
@@ -106,7 +105,7 @@ The site respects both the operating system's `prefers-reduced-motion: reduce` s
 | Vanilla JavaScript | Navigation, theme switching, dialogs, research console, accessibility controls, speech, and motion behavior |
 | Google Fonts | DM Sans and Manrope when available; system font fallbacks are provided |
 
-The core portfolio is static and has no application framework, package manager, or build step. The community recommendation wall is an optional Supabase-backed feature and requires its own project configuration.
+The portfolio is static and has no application framework, package manager, build step, or custom server-side email service. The recommendation form uses a mailto link to create a draft in the visitor's configured email application.
 
 ---
 
@@ -121,11 +120,7 @@ The core portfolio is static and has no application framework, package manager, 
 ├── sitemap.xml                 # Public page discovery for search engines
 ├── styles.css                  # Shared layout, responsive styles, themes, accessibility, and motion
 ├── main.js                     # Navigation, console, dialogs, preferences, speech, and interactions
-├── recommendations-config.js   # Supabase public Project URL and Publishable key
-├── recommendations.js          # Community recommendation form and shelf
-├── RECOMMENDATIONS_SETUP.md    # Supabase setup and moderation guide
-├── supabase/
-│   └── recommendations.sql     # Recommendation table and Row Level Security
+├── recommendations.js          # Email-draft recommendation form
 ├── ACCESSIBILITY.md            # Accessibility feature notes and manual review checklist
 ├── README.md                   # Project documentation
 └── assets/
