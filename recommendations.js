@@ -118,7 +118,7 @@
 
       try {
         const response = await fetch(
-          endpoint + "?select=id,kind,title,creator,submitted_by,note,created_at&status=eq.approved&order=created_at.desc&limit=50",
+          endpoint + "?select=id,kind,title,creator,submitted_by,note,created_at&order=created_at.desc&limit=50",
           { method: "GET", headers: requestHeaders, cache: "no-store" }
         );
         if (!response.ok) {
@@ -162,8 +162,9 @@
         title: form.elements.namedItem("title").value.trim(),
         creator: form.elements.namedItem("creator").value.trim() || null,
         submitted_by: form.elements.namedItem("submitted_by").value.trim(),
-        note: form.elements.namedItem("note").value.trim() || null,
-        status: "pending"
+        note: form.elements.namedItem("note").value.trim() || null
+        // The database applies status = 'pending' by default. The public
+        // role is deliberately not granted permission to set status.
       };
 
       if (!["book", "movie"].includes(payload.kind) ||
