@@ -162,8 +162,9 @@
         title: form.elements.namedItem("title").value.trim(),
         creator: form.elements.namedItem("creator").value.trim() || null,
         submitted_by: form.elements.namedItem("submitted_by").value.trim(),
-        note: form.elements.namedItem("note").value.trim() || null,
-        status: "pending"
+        note: form.elements.namedItem("note").value.trim() || null
+        // The database applies status = 'pending' by default. The public
+        // role is deliberately not granted permission to set status.
       };
 
       if (!["book", "movie"].includes(payload.kind) ||
