@@ -50,7 +50,14 @@ A separate personal page for books, films, reading lists, watchlists, and notes.
 - Bookshelf and reading-list sections
 - Film and rewatch-list sections
 - Personal notes and recommendations
+- Community book and movie recommendation form and approved-picks wall
 - Shared theme and accessibility controls
+
+The community recommendation wall uses Supabase as an optional external database integration. Visitors can submit a title, author or director, their name or username, and an optional note. New submissions stay private until approved by the site owner.
+
+See [`RECOMMENDATIONS_SETUP.md`](RECOMMENDATIONS_SETUP.md) for database setup, public configuration, moderation, and testing. The browser-safe Project URL and Publishable key belong in `recommendations-config.js`. **Never place a Supabase secret or service-role key in the public repository.**
+
+The form remains in setup mode until the Supabase SQL is run and the two public configuration values are supplied.
 
 The page is maintained separately from the main portfolio. Edit `blog.html` to update its content.
 
@@ -99,7 +106,7 @@ The site respects both the operating system's `prefers-reduced-motion: reduce` s
 | Vanilla JavaScript | Navigation, theme switching, dialogs, research console, accessibility controls, speech, and motion behavior |
 | Google Fonts | DM Sans and Manrope when available; system font fallbacks are provided |
 
-There is no application framework, package manager, build step, or backend required for the current site.
+The core portfolio is static and has no application framework, package manager, or build step. The community recommendation wall is an optional Supabase-backed feature and requires its own project configuration.
 
 ---
 
@@ -114,6 +121,11 @@ There is no application framework, package manager, build step, or backend requi
 ├── sitemap.xml                 # Public page discovery for search engines
 ├── styles.css                  # Shared layout, responsive styles, themes, accessibility, and motion
 ├── main.js                     # Navigation, console, dialogs, preferences, speech, and interactions
+├── recommendations-config.js   # Supabase public Project URL and Publishable key
+├── recommendations.js          # Community recommendation form and shelf
+├── RECOMMENDATIONS_SETUP.md    # Supabase setup and moderation guide
+├── supabase/
+│   └── recommendations.sql     # Recommendation table and Row Level Security
 ├── ACCESSIBILITY.md            # Accessibility feature notes and manual review checklist
 ├── README.md                   # Project documentation
 └── assets/
