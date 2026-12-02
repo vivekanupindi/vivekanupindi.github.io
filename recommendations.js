@@ -118,7 +118,7 @@
 
       try {
         const response = await fetch(
-          endpoint + "?select=id,kind,title,creator,submitted_by,note,created_at&status=eq.approved&order=created_at.desc&limit=50",
+          endpoint + "?select=id,kind,title,creator,submitted_by,note,created_at&order=created_at.desc&limit=50",
           { method: "GET", headers: requestHeaders, cache: "no-store" }
         );
         if (!response.ok) {
