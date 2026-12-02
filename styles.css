@@ -4819,6 +4819,14 @@ body.a11y-reduce-motion .field-note-card:focus-within {
   color: var(--text);
 }
 
+.recommendation-form-status[data-state="email-ready"] {
+  padding: 12px 13px;
+  border-left: 2px solid #6fbd8b;
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, #2b9d62 10%, transparent);
+  color: var(--text);
+}
+
 .recommendation-wall {
   display: grid;
   gap: 17px;
